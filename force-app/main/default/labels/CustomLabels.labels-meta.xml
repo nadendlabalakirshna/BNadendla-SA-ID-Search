@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>SA_API_Key</fullName>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>SA API Key</shortDescription>
+        <value>24c5e86734eb44dc4a962826324a5546e74dc42f</value>
+    </labels>
+</CustomLabels>
