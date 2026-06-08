@@ -1,0 +1,78 @@
+<template>
+    <lightning-card title="South Africa ID Holiday Checker" icon-name="standard:date_input">
+        <div class="container">
+            <div class="info-box">
+                <h2>Check Public Holidays for Your Birth Year</h2>
+                <p>
+                    Enter a valid South Africa ID Number. The system will decode your date of birth,
+                    gender and citizenship status, then display South African public holidays for
+                    your birth year.
+                </p>
+            </div>
+
+            <lightning-input
+                label="South Africa ID Number"
+                value={idNumber}
+                maxlength="13"
+                message-when-value-missing="Please enter South Africa ID Number"
+                onchange={handleIdChange}
+                placeholder="Example: 9001015009087">
+            </lightning-input>
+
+            <div class="button-area">
+                <lightning-button
+                    label="Search"
+                    variant="brand"
+                    onclick={handleSearch}
+                    disabled={isButtonDisabled}>
+                </lightning-button>
+            </div>
+
+            <template if:true={isLoading}>
+                <lightning-spinner alternative-text="Searching holidays"></lightning-spinner>
+            </template>
+
+            <template if:true={errorMessage}>
+                <div class="error-box">{errorMessage}</div>
+            </template>
+
+            <template if:true={result}>
+                <div class="summary-box">
+                    <h3>Decoded ID Information</h3>
+                    <p><strong>Date of Birth:</strong> {result.dateOfBirth}</p>
+                    <p><strong>Gender:</strong> {result.gender}</p>
+                    <p><strong>SA Citizen:</strong> {citizenLabel}</p>
+                </div>
+
+                <h3 class="holiday-title">Public Holidays</h3>
+
+                <template if:true={hasHolidays}>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={result.holidays} for:item="holiday">
+                                    <tr key={holiday.name}>
+                                        <td>{holiday.holidayDate}</td>
+                                        <td>{holiday.name}</td>
+                                        <td>{holiday.description}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+
+                <template if:false={hasHolidays}>
+                    <p>No public holidays found.</p>
+                </template>
+            </template>
+        </div>
+    </lightning-card>
+</template>

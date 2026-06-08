@@ -1,0 +1,72 @@
+.container {
+    padding: 24px;
+    max-width: 720px;
+    margin: auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #1b3a57;
+}
+
+.header p {
+    font-size: 15px;
+    color: #555;
+}
+
+.form-section {
+    background: #f7f9fc;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #d8dde6;
+}
+
+.search-button {
+    margin-top: 16px;
+}
+
+.error-message {
+    margin-top: 10px;
+    color: #c23934;
+    font-weight: 600;
+}
+
+.result-card,
+.holiday-section {
+    margin-top: 24px;
+    padding: 20px;
+    border-radius: 12px;
+    background: #ffffff;
+    border: 1px solid #d8dde6;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.result-card h2,
+.holiday-section h2 {
+    color: #1b3a57;
+    margin-bottom: 12px;
+}
+
+.holiday-card {
+    margin-top: 14px;
+    padding: 16px;
+    border-left: 5px solid #0176d3;
+    background: #f4f8ff;
+    border-radius: 8px;
+}
+
+.holiday-card h3 {
+    font-size: 18px;
+    color: #032d60;
+}
+
+.no-results {
+    color: #555;
+    font-style: italic;
+}
